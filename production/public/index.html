@@ -420,7 +420,7 @@ textarea.field.tall { min-height: 190px; }
         <fieldset class="wb-tools" id="wbWorkspace">
         <div class="card"><h4>聊天使用的方案</h4><label class="label" for="wbActive">启用方案</label><select class="field" id="wbActive"><option value="">关闭世界书</option></select><p class="note">选择方案后点“保存全部修改”，下一条普通聊天和主动消息就会参考其中的设定。其他方案会留在这里，随时切换。仅勾选的世界书会随请求发送，内容越长，用量越多。独立窗口不读取世界书。</p></div>
         <div class="card"><h4>我的世界书</h4><div class="wb-actions"><button type="button" class="btn" id="wbImport">从文件导入</button><input type="file" id="wbFiles" accept=".txt,.md,.json,.docx,.pdf" multiple hidden><button type="button" class="btn" id="wbNewBook">＋ 新建世界书</button></div><div class="chips" id="wbBooks"></div>
-          <div id="wbBookEditor" hidden><label class="label" for="wbBookName">世界书名称</label><input class="field" id="wbBookName" maxlength="60" placeholder="例如：我们的日常设定"><label class="label" for="wbContent">内容</label><textarea class="field" id="wbContent" maxlength="20000" placeholder="填写角色背景、关系、地点、故事或共同的约定……"></textarea><p class="note">每本最多 20000 字。写好后，在下面的方案中勾选它。</p><button type="button" class="btn" id="wbDeleteBook">删除这本世界书</button></div>
+          <div id="wbBookEditor" hidden><label class="label" for="wbBookName">世界书名称</label><input class="field" id="wbBookName" maxlength="60" placeholder="例如：我们的日常设定"><label class="label" for="wbContent">内容</label><textarea class="field" id="wbContent" placeholder="填写角色背景、关系、地点、故事或共同的约定……"></textarea><p class="note">正文不限字数，方案不限勾选本数。写好后，在下面的方案中勾选；发送时仍受所选模型的上下文容量限制。</p><button type="button" class="btn" id="wbDeleteBook">删除这本世界书</button></div>
         </div>
         <div class="card"><h4>我的方案</h4><div class="wb-actions"><button type="button" class="btn" id="wbNewScheme">＋ 新建方案</button></div><div class="chips" id="wbSchemes"></div>
           <div id="wbSchemeEditor" hidden><label class="label" for="wbSchemeName">方案名称</label><input class="field" id="wbSchemeName" maxlength="60" placeholder="例如：日常 / 旅行 / 故事"><p class="note">选中这个方案要搭配的世界书；同一本可以用在多个方案里，按勾选顺序发送。</p><div id="wbMembers"></div><div class="wb-actions"><button type="button" class="btn" id="wbDeleteScheme">删除这个方案</button></div></div>
@@ -608,7 +608,7 @@ textarea.field.tall { min-height: 190px; }
 <script defer src="/app/monopoly.js?v=1"></script>
 <script defer src="/app/reply-bubbles.js?v=1"></script>
 <script defer src="/app/presence.js?v=1"></script>
-<script defer src="/app/worldbook.js?v=files1"></script>
+<script defer src="/app/worldbook.js?v=unlimited1"></script>
 <script defer src="/app/douyin.js?v=dm1"></script>
 <script defer src="/app/circle.js?v=1"></script>
 <script defer src="/app/app.js?v=circle-files2"></script>
