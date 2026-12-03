@@ -287,6 +287,7 @@ textarea.field.tall { min-height: 190px; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 </style>
+<link rel="stylesheet" href="/app/settings-circle.css?v=1">
 <link rel="stylesheet" href="/app/worldbook.css?v=1">
 <link rel="stylesheet" href="/app/candy.css?v=1">
 <link rel="stylesheet" href="/app/reading.css?v=1">
@@ -418,7 +419,7 @@ textarea.field.tall { min-height: 190px; }
         <p class="note" id="wbStatus" role="status">尚未读取</p><p class="note" id="wbNote" role="status"></p>
         <fieldset class="wb-tools" id="wbWorkspace">
         <div class="card"><h4>聊天使用的方案</h4><label class="label" for="wbActive">启用方案</label><select class="field" id="wbActive"><option value="">关闭世界书</option></select><p class="note">选择方案后点“保存全部修改”，下一条普通聊天和主动消息就会参考其中的设定。其他方案会留在这里，随时切换。仅勾选的世界书会随请求发送，内容越长，用量越多。独立窗口不读取世界书。</p></div>
-        <div class="card"><h4>我的世界书</h4><div class="wb-actions"><button type="button" class="btn" id="wbNewBook">＋ 新建世界书</button></div><div class="chips" id="wbBooks"></div>
+        <div class="card"><h4>我的世界书</h4><div class="wb-actions"><button type="button" class="btn" id="wbImport">从文件导入</button><input type="file" id="wbFiles" accept=".txt,.md,.json,.docx,.pdf" multiple hidden><button type="button" class="btn" id="wbNewBook">＋ 新建世界书</button></div><div class="chips" id="wbBooks"></div>
           <div id="wbBookEditor" hidden><label class="label" for="wbBookName">世界书名称</label><input class="field" id="wbBookName" maxlength="60" placeholder="例如：我们的日常设定"><label class="label" for="wbContent">内容</label><textarea class="field" id="wbContent" maxlength="20000" placeholder="填写角色背景、关系、地点、故事或共同的约定……"></textarea><p class="note">每本最多 20000 字。写好后，在下面的方案中勾选它。</p><button type="button" class="btn" id="wbDeleteBook">删除这本世界书</button></div>
         </div>
         <div class="card"><h4>我的方案</h4><div class="wb-actions"><button type="button" class="btn" id="wbNewScheme">＋ 新建方案</button></div><div class="chips" id="wbSchemes"></div>
@@ -578,7 +579,8 @@ textarea.field.tall { min-height: 190px; }
           <p id="storeInfo"></p>
           <div class="row"><a class="btn" href="/api/export" download>导出全部记录</a><a class="btn" href="/api/life/export.md" download>导出 Markdown</a></div>
         </div>
-        <button class="btn primary block" id="saveSettings">保存设置</button>
+        <div class="card" id="circleCard"><h4>主动发朋友圈</h4><label class="label"><input type="checkbox" id="circleEnabled"> 允许他主动发布小手机朋友圈</label><p class="note" id="circleUsage">每天最多5次主动发布尝试，间隔至少3小时。</p><p class="note">仅发布在你们两个人的小手机里，与抖音公开作品无关。会使用当前聊天线路额度。</p><button class="btn" id="circleSave">保存朋友圈开关</button></div>
+<button class="btn primary block" id="saveSettings">保存设置</button>
       </div>
     </section>
   </div>
@@ -606,8 +608,9 @@ textarea.field.tall { min-height: 190px; }
 <script defer src="/app/monopoly.js?v=1"></script>
 <script defer src="/app/reply-bubbles.js?v=1"></script>
 <script defer src="/app/presence.js?v=1"></script>
-<script defer src="/app/worldbook.js?v=1"></script>
+<script defer src="/app/worldbook.js?v=files1"></script>
 <script defer src="/app/douyin.js?v=dm1"></script>
-<script defer src="/app/app.js?v=douyin-dm1"></script>
+<script defer src="/app/circle.js?v=1"></script>
+<script defer src="/app/app.js?v=circle-files2"></script>
 </body>
 </html>

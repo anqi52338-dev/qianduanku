@@ -195,12 +195,15 @@ async function writeDiary(btn) {
 
 // ===== 朋友圈 =====
 async function renderMoments() {
+  const commentDrafts=[...document.querySelectorAll('[data-c-input]')].map(e=>({id:e.dataset.cInput,value:e.value,active:e===document.activeElement,start:e.selectionStart,end:e.selectionEnd}));
   if (!S.moments) { $('#momentList').innerHTML = '<div class="empty">正在翻开…</div>'; S.moments = (await api('/api/moments')).moments; }
   $('#momentList').innerHTML = S.moments.length ? S.moments.map((m) => `<div class="card moment">
       <div class="moment-head"><span class="av">${avatar(m.who)}</span><div><b>${m.who === 'me' ? '我' : esc(hisName())}</b><time>${dayOf(m.ts)} ${hm(m.ts)}</time></div></div>
       ${m.text ? `<div class="moment-text">${rich(m.text)}</div>` : ''}${m.image ? `<img class="pic" src="${fileUrl(m.image)}" alt="图片" loading="lazy">` : ''}
       <div class="moment-foot"><button class="like ${m.liked ? 'on' : ''}" data-like="${m.id}">${icon('heart', 16, !!m.liked)}${m.liked ? '已喜欢' : '喜欢'}</button></div>
-      ${m.comment ? `<div class="cmt"><b>${esc(hisName())}</b>：${esc(m.comment)}</div>` : (m.waiting ? `<div class="cmt">${esc(hisName())}正在看…</div>` : '')}</div>`).join('') : '<div class="empty">这里只有你们两个人。发第一条吧。</div>';
+      ${m.comment ? `<div class="cmt"><b>${esc(hisName())}</b>：${esc(m.comment)}</div>` : (m.waiting ? `<div class="cmt">${esc(hisName())}正在看…</div>` : '')}${window.Circle?.thread(m)||''}</div>`).join('') : '<div class="empty">这里只有你们两个人。发第一条吧。</div>';
+  for(const d of commentDrafts){const input=document.querySelector('[data-c-input="'+d.id+'"]');if(input){input.value=d.value;if(d.active){input.focus({preventScroll:true});input.setSelectionRange(d.start,d.end);}}}
+
 }
 const putMoment = (m) => { const k = S.moments.findIndex((x) => x.id === m.id); if (k >= 0) S.moments[k] = m; else S.moments.unshift(m); };
 async function postMoment() {
@@ -372,12 +375,14 @@ function go(page) {
   document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.go === page));
   if (page === 'home') renderHome().catch((e) => toast(e.message));
   if (page === 'moments') renderMoments().catch((e) => toast(e.message));
+  if(page==='settings')window.Circle?.open();
   if (page === 'settings' || page === 'memory') refreshState().then(fillForms).catch(() => fillForms());
   if (page === 'chat') { const box = $('#msgs'); box.scrollTop = box.scrollHeight; }
 }
 
 // ===== 事件 =====
 function wire() {
+  window.Circle?.init({api,toast,name:hisName,update:m=>{putMoment(m);renderMoments();},refresh:ms=>{S.moments=ms;renderMoments();}});
   window.HisDouyin?.init({api,toast,go,chat:async()=>{await loadMessages();renderChat();go('chat');}});
   window.Worldbook?.init({api,toast,go});
   window.CoupleBoard?.init({api,toast,profile:()=>S.profile});

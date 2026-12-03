@@ -39,6 +39,11 @@ async function save(){
 }
 window.Worldbook={
   init(options){app=options;
+    $('wbImport').onclick=()=>{if(dirty)return app.toast('先保存已有修改，再导入文件');$('wbFiles').click();};
+    $('wbFiles').onchange=async e=>{const files=[...e.target.files];e.target.value='';if(!files.length)return;if(dirty)return app.toast('先保存已有修改');if(files.length>5)return app.toast('一次最多选择 5 个文件');saving=true;status();$('wbWorkspace').disabled=true;let count=0;
+      try{for(const file of files){if(file.size>8*1024*1024)throw Error(file.name+' 超过8MB');const dataUrl=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(Error('文件读取失败'));r.readAsDataURL(file);});const result=await app.api('/api/worldbook/import','POST',{name:file.name,data:dataUrl.split(',')[1],revision:data.revision});data=result;count+=result.imported;bookId=data.books.at(-1)?.id;render();}$('wbNote').textContent='已导入 '+count+' 本，未自动启用；请在方案中勾选。';}
+      catch(err){$('wbNote').textContent=(count?'已保存 '+count+' 本；':'')+err.message;}finally{saving=false;$('wbWorkspace').disabled=false;status();render();}
+    };
     $('wbNewBook').onclick=()=>{if(!data)return;if(data.books.length>=50)return app.toast('最多 50 本世界书');const b={id:id(),name:'新的世界书',content:''};data.books.push(b);bookId=b.id;changed();render();$('wbBookName').focus();};
     $('wbNewScheme').onclick=()=>{if(!data)return;if(data.schemes.length>=30)return app.toast('最多 30 个方案');const s={id:id(),name:'新的方案',bookIds:[]};data.schemes.push(s);schemeId=s.id;changed();render();$('wbSchemeName').focus();};
     $('wbBooks').onclick=e=>{const b=e.target.closest('[data-book]');if(b){bookId=b.dataset.book;render();}};
