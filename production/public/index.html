@@ -491,7 +491,8 @@ textarea.field.tall { min-height: 190px; }
           <p class="note" id="voiceNote" role="status" aria-live="polite"></p>
           <button class="btn" id="voiceClear">移除保存的密钥</button>
         </div>
-        <div class="card"><h4>当前聊天线路</h4><div class="chips" id="chatRoutes" aria-label="选择聊天线路"><button type="button" class="chip" data-chat-route="subscription">Claude 订阅</button><button type="button" class="chip" data-chat-route="backup">备用线路 1</button><button type="button" class="chip" data-chat-route="backup2">备用线路 2</button><button type="button" class="chip" data-chat-route="backup3">备用线路 3</button></div><p class="note">三条备用线路分别保存地址、Key 和模型；先保存，再点击这里切换。测试不会切换聊天线路。</p></div>
+        <div class="card"><h4>当前聊天线路</h4><div class="chips" id="chatRoutes" aria-label="选择聊天线路"><button type="button" class="chip" data-chat-route="chatgpt">ChatGPT 订阅</button><button type="button" class="chip" data-chat-route="subscription">Claude 订阅</button><button type="button" class="chip" data-chat-route="backup">备用线路 1</button><button type="button" class="chip" data-chat-route="backup2">备用线路 2</button><button type="button" class="chip" data-chat-route="backup3">备用线路 3</button></div><p class="note">三条备用线路分别保存地址、Key 和模型；先保存，再点击这里切换。测试不会切换聊天线路。</p>
+ <div id="planPicker" hidden><label class="label" for="planModel">ChatGPT 可用模型</label><select class="field" id="planModel"></select><p class="note">沿用当前人设、长期记忆、近期对话和相关世界书。聊天、私信回复和已开启的自动任务会使用 ChatGPT 套餐额度或已允许使用的积分。离线或额度用完时暂停，不会自动使用付费 API。</p><button class="btn primary" id="planSwitch">使用 ChatGPT 继续当前对话</button></div><p class="note" id="planStatus" role="status"></p></div>
         <div class="card" id="bkCard">
           <h4>备用线路 1</h4>
           <p class="note">接入 OpenAI 兼容的 API。填好地址和 Key 后会自动获取模型，选择喜欢的模型，再保存线路。</p>
@@ -616,6 +617,6 @@ textarea.field.tall { min-height: 190px; }
 <script defer src="/app/worldbook.js?v=budget1"></script>
 <script defer src="/app/douyin.js?v=discovery2"></script>
 <script defer src="/app/circle.js?v=1"></script>
-<script defer src="/app/app.js?v=circle-files2"></script>
+<script defer src="/app/app.js?v=plan1"></script>
 </body>
 </html>

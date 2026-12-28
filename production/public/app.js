@@ -483,7 +483,21 @@ function wire() {
     get('Save').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await save();get('Note').textContent='线路已保存，点击上方线路开关即可使用。';toast('线路保存好了');}catch(err){get('Note').textContent=err.message;get('Note').className='note err';}finally{b.disabled=false;}};
     get('Test').onclick=async e=>{const b=e.currentTarget,n=get('Note');b.disabled=true;n.className='note';n.textContent='测试中…';try{await save();const r=await api(endpoint+'/test','POST',{});n.className='note ok';n.textContent='连上了，它回了：'+r.text;}catch(err){n.className='note err';n.textContent='没连上：'+err.message;}finally{b.disabled=false;}};
   }
-  $('#chatRoutes').onclick=async e=>{const b=e.target.closest('[data-chat-route]');if(!b)return;const buttons=[...$('#chatRoutes').querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);try{await api('/api/chat-route','PUT',{route:b.dataset.chatRoute});await refreshState();toast('聊天线路已切换，下一次回复开始使用');}catch(err){toast(err.message);}finally{buttons.forEach(b=>b.disabled=false);}};
+  $('#chatRoutes').onclick=async e=>{const b=e.target.closest('[data-chat-route]');if(!b)return;
+  if(b.dataset.chatRoute==='chatgpt'){
+    const status=$('#planStatus'),picker=$('#planPicker'),select=$('#planModel');
+    picker.hidden=true;status.textContent='正在检查 ChatGPT 连接…';
+    try{
+      const {models}=await api('/api/chatgpt/models');
+      if(!models.length)throw Error('此账号暂时没有可用模型');
+      select.replaceChildren(...models.map(m=>new Option(m.display_name,m.slug)));picker.hidden=false;status.textContent='请选择模型，确认后再切换。';
+      $('#planSwitch').onclick=async()=>{const button=$('#planSwitch');button.disabled=true;try{
+        await api('/api/chat-route','PUT',{route:'chatgpt',model:select.value});await refreshState();picker.hidden=true;status.textContent='已切换 · '+select.selectedOptions[0].textContent;
+      }catch(err){status.textContent=err.message}finally{button.disabled=false}};
+    }catch(err){status.textContent=err.message}return;
+  }
+  $('#planPicker').hidden=true;$('#planStatus').textContent='';
+  const buttons=[...$('#chatRoutes').querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);try{await api('/api/chat-route','PUT',{route:b.dataset.chatRoute});await refreshState();toast('聊天线路已切换，下一次回复开始使用');}catch(err){toast(err.message);}finally{buttons.forEach(b=>b.disabled=false);}};
 
   wireVoice();
   wireStickers();
